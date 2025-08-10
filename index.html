@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>bung-no-cam-xuc-concert-to-quoc-trong-tim</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Iframe hiển thị nội dung gốc */
+iframe {
+    width: 100%;
+    height: 100vh;
+    border: none;
+}
+
+/* Nền mờ + banner popup */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+/* Khung banner */
+.banner-container {
+    position: relative;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    max-width: 500px;
+    width: 90%;
+}
+
+/* Ảnh banner */
+.banner-container img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+/* Nút X */
+.close-btn {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: red;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 6px 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.close-btn:hover {
+    background: darkred;
+}
+</style>
+</head>
+<body>
+
+<!-- Hiển thị nội dung gốc qua iframe -->
+<iframe id="mainContent" src=""></iframe>
+
+<!-- Popup banner -->
+<div class="overlay" id="bannerOverlay">
+    <div class="banner-container">
+        <span class="close-btn" id="closeBanner">&times;</span>
+        <img src="https://cf.shopee.vn/file/vn-11134258-7ra0g-m7uqe24brygj5f" alt="Shopee Banner">
+    </div>
+</div>
+
+<script>
+// Link Shopee và link gốc
+const shopeeLink = "https://s.shopee.vn/7KmgebfVUU";
+const originalLink = "https://nhandan.vn/bung-no-cam-xuc-concert-to-quoc-trong-tim-post899832.html";
+
+// Hiển thị nội dung gốc trong iframe
+document.getElementById("mainContent").src = originalLink;
+
+// Nếu đã xem banner thì ẩn popup
+if (localStorage.getItem("bannerSeen") === "true") {
+    document.getElementById("bannerOverlay").style.display = "none";
+}
+
+// Khi bấm nút X → sang Shopee
+document.getElementById("closeBanner").onclick = function() {
+    localStorage.setItem("bannerSeen", "true");
+    window.location.href = shopeeLink;
+};
+</script>
+
+</body>
+</html>
